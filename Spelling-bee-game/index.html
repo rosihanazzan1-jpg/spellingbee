@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Spelling Bee</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+<div id="pageWrapper">
+
+  <div id="mainLayout">
+
+    <div id="gameContainer">
+      <!-- game -->
+    </div>
+
+    <div id="leaderboardContainer">
+      <!-- leaderboard -->
+    </div>
+
+  </div>
+
+</div>
+<div id="mainLayout">  
+
+  <div id="gameContainer">
+
+    <h1>Spelling Bee</h1>
+
+    <h3>Select Difficulty</h3>
+
+    <button onclick="setDifficulty('easy')">Easy</button>
+    <button onclick="setDifficulty('medium')">Medium</button>
+    <button onclick="setDifficulty('hard')">Hard</button>
+    <button onclick="shuffleLetters()">Shuffle</button>
+   <button onclick="goToSentencePage()">Sentence Activity</button>
+    <button onclick="openAnswerSheet()">Answer Sheet</button>
+    <button class="reset-btn" onclick="resetGame()">Reset</button>
+
+    <div id="hive">
+      <div class="hex" id="l1"></div>
+      <div class="hex" id="l2"></div>
+      <div class="hex" id="l3"></div>
+      <div class="hex center" id="l0"></div>
+      <div class="hex" id="l4"></div>
+      <div class="hex" id="l5"></div>
+      <div class="hex" id="l6"></div>
+    </div>
+
+    <input type="text" id="wordInput" placeholder="Enter word">
+    <button onclick="submitWord()">Submit</button>
+
+    <p id="message"></p>
+    <p id="score">Score: 0</p>
+
+    <!-- ✅ MOVE wordList BACK HERE -->
+    <ul id="wordList"></ul>
+
+  </div> <!-- end gameContainer -->
+
+
+  <div id="leaderboardContainer">
+   <h3>Class Leaderboard</h3>
+
+   <input id="studentName" placeholder="Enter student name">
+   <input id="studentPoints" type="number" placeholder="Enter points">
+
+   <button onclick="awardPoints()">Add Score</button>
+
+   <ul id="leaderboard"></ul>
+
+   <button onclick="resetLeaderboard()">Reset Leaderboard</button>
+
+</div> 
+
+
+<div id="floatingWords"></div> 
+
+<audio id="correctSound" src="correct.mp3"></audio>
+<audio id="wrongSound" src="wrong.mp3"></audio>
+
+<script src="script.js" defer></script>
+</body>
+</html>

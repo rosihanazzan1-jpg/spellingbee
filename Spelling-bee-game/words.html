@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Sentence Activity</title>
+
+  <style>
+   body {
+  font-family: Arial;
+  padding: 40px;
+
+  background-image: url("./nyamnyam.gif"); /* 🔥 your gif */
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
+    .container {
+      max-width: 700px;
+      margin: auto;
+      background: white;
+      padding: 30px;
+      border-radius: 15px;
+    }
+
+    .sentence-item {
+      margin-bottom: 20px;
+    }
+
+    input {
+      width: 100%;
+      padding: 10px;
+      margin-top: 5px;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="container">
+  <h1>Sentence Activity</h1>
+
+  <!-- ✅ STEP 4 BUTTON -->
+  <button onclick="saveAnswers()">Save Answers</button>
+
+  <div id="wordOutput"></div>
+</div>
+
+<script>
+  // 🔥 STEP 1: GET WORDS
+  const words = JSON.parse(localStorage.getItem("foundWords")) || [];
+  const container = document.getElementById("wordOutput");
+
+  // 🔥 STEP 2: CREATE INPUTS WITH IDS
+  words.forEach((word, index) => {
+    const div = document.createElement("div");
+    div.className = "sentence-item";
+
+    div.innerHTML = `
+      ${index + 1}. <b>${word}</b>
+      <input id="input-${index}" placeholder="Write a sentence using '${word}'">
+    `;
+
+    container.appendChild(div);
+  });
+
+  // 🔥 STEP 5: LOAD SAVED ANSWERS
+  const saved = JSON.parse(localStorage.getItem("sentenceAnswers")) || [];
+
+  saved.forEach((ans, index) => {
+    const input = document.getElementById("input-" + index);
+    if (input) {
+      input.value = ans;
+    }
+  });
+
+  // 🔥 STEP 3: SAVE FUNCTION
+  function saveAnswers() {
+    let answers = [];
+
+    words.forEach((word, index) => {
+      const input = document.getElementById("input-" + index);
+      answers.push(input.value);
+    });
+
+    localStorage.setItem("sentenceAnswers", JSON.stringify(answers));
+
+    alert("Answers saved!");
+  }
+</script>
+
+</body>
+</html>

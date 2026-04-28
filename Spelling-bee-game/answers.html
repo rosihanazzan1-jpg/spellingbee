@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Answer Sheet</title>
+  <style>
+    body {
+      font-family: Arial;
+      padding: 30px;
+      background: #f5f5f5;
+    }
+
+    .box {
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      width: 400px;
+    }
+
+    h2 {
+      margin-bottom: 10px;
+    }
+
+    .pangram {
+      font-weight: bold;
+      color: green;
+    }
+
+    li {
+      font-size: 18px;
+      margin: 5px 0;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="box">
+  <h2>Answer Sheet</h2>
+
+  <h3 id="pangram"></h3>
+
+  <h4>Words</h4>
+  <ul id="wordList"></ul>
+</div>
+
+<script>
+const session = JSON.parse(localStorage.getItem("answerSession"));
+
+if (!session || !session.set) {
+  document.body.innerHTML = "<h2>No active session found</h2>";
+  throw new Error("No session");
+}
+
+const data = session.set;
+const foundWords = session.foundWords || [];
+
+document.getElementById("pangram").innerText =
+  "Pangram: " + data.pangram;
+
+const list = document.getElementById("wordList");
+list.innerHTML = "";
+
+// correct words
+const correct = data.words.filter(w =>
+  foundWords.includes(w)
+);
+
+// missed words
+const missed = data.words.filter(w =>
+  !foundWords.includes(w)
+);
+
+correct.forEach(w => {
+  let li = document.createElement("li");
+  li.innerText = "✔ " + w;
+  li.style.color = "green";
+  list.appendChild(li);
+});
+
+missed.forEach(w => {
+  let li = document.createElement("li");
+  li.innerText = "✘ " + w;
+  li.style.color = "red";
+  list.appendChild(li);
+});
+</script>
+
+
+</body>
+</html>

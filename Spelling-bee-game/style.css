@@ -1,0 +1,225 @@
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  min-height: 100vh;
+
+  background-image: url("./bee.gif");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
+/* ===== MAIN LAYOUT (SIDE BY SIDE) ===== */
+#mainLayout {
+  display: flex;
+  gap: 40px;
+  align-items: flex-start;
+
+  width: fit-content;
+  margin: 40px auto;
+}
+
+/* ===== GAME CONTAINER ===== */
+#gameContainer {
+  width: 420px;
+  margin: 0;
+
+  background: rgba(255,255,255,0.92);
+  padding: 25px;
+  border-radius: 20px;
+
+  box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+  text-align: center;
+
+  position: relative;
+  z-index: 20;
+}
+
+/* ===== LEADERBOARD ===== */
+#leaderboardContainer {
+  width: 250px;
+  background: rgba(255,255,255,0.95);
+  padding: 20px;
+  border-radius: 15px;
+  position: relative;
+  z-index: 20;
+}
+
+/* ===== HIVE ===== */
+#hive {
+  position: relative;
+  width: 260px;
+  height: 260px;
+  margin: 30px auto;
+}
+
+/* ===== HEX ===== */
+.hex {
+  width: 80px;
+  height: 80px;
+  background: #e0e0e0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-size: 24px;
+  font-weight: bold;
+
+  clip-path: polygon(
+    25% 5%, 75% 5%,
+    100% 50%,
+    75% 95%,
+    25% 95%,
+    0% 50%
+  );
+
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.hex:hover {
+  transform: scale(1.1);
+  background: #bbb;
+}
+
+.hex:active {
+  transform: scale(0.95);
+}
+
+/* CENTER HEX */
+.center {
+  background: #f7da21;
+}
+
+.center:hover {
+  background: orange;
+}
+
+/* ===== INPUT ===== */
+input {
+  padding: 10px;
+  font-size: 18px;
+  margin: 10px;
+}
+
+/* ===== BUTTON ===== */
+button {
+  padding: 10px 15px;
+  margin: 5px;
+  font-size: 16px;
+
+  border: none;
+  border-radius: 8px;
+
+  background: #4a6cf7;
+  color: white;
+
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+button:hover {
+  background: #3a57d0;
+}
+
+/* ===== MESSAGE ===== */
+#message {
+  font-weight: bold;
+  height: 20px;
+  margin-top: 10px;
+}
+
+/* ===== RESET BUTTON ===== */
+.reset-btn {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+
+  background: #e74c3c;
+  color: white;
+
+  padding: 10px 14px;
+  border-radius: 10px;
+
+  cursor: pointer;
+
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+.reset-btn:hover {
+  background: #c0392b;
+}
+
+/* ===== HEX POSITIONS ===== */
+#l0 { top: 90px; left: 90px; position: absolute; }
+#l1 { top: 0px; left: 90px; position: absolute; }
+#l2 { top: 45px; left: 10px; position: absolute; }
+#l3 { top: 45px; left: 170px; position: absolute; }
+#l4 { top: 135px; left: 10px; position: absolute; }
+#l5 { top: 135px; left: 170px; position: absolute; }
+#l6 { top: 180px; left: 90px; position: absolute; }
+
+/* ===== FLOATING WORDS ===== */
+#floatingWords {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+
+  pointer-events: none;
+  overflow: hidden;
+
+  z-index: -999; /* 🔥 push FAR behind */
+}
+
+.floating-word {
+  position: absolute;
+  font-family: "Courier New", monospace;
+  font-weight: bold;
+  font-size: 20px;
+
+  color: #f7da21;
+
+  text-shadow:
+    2px 2px 0 #000,
+    4px 4px 0 rgba(0,0,0,0.3);
+
+  animation: floatPixel 5s linear forwards;
+}
+
+@keyframes floatPixel {
+  0% {
+    transform: translateY(100vh);
+    opacity: 1;
+  }
+  50% {
+    transform: translateY(40vh) translateX(10px);
+  }
+  100% {
+    transform: translateY(-10vh) translateX(-10px);
+    opacity: 0;
+  }
+}
+/* ===== PAGE CENTER FIX ===== */
+
+#pageWrapper {
+  display: flex;
+  justify-content: center;   /* 🔥 centers everything horizontally */
+  align-items: flex-start;
+
+  width: 100%;
+  margin-top: 40px;
+}
+
+/* keep mainLayout simple */
+#mainLayout {
+  display: flex;
+  gap: 40px;
+}
+#pageWrapper {
+  position: relative;
+  z-index: 10;
+}
